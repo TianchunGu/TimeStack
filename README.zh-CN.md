@@ -34,11 +34,26 @@ python3 scripts/build-local.py \
 
 ## 安装与设置
 
+从本分支的 [GitHub Releases](https://github.com/TianchunGu/TimeStack/releases/latest) 下载中文版。首个发布版为 **1.0.1 / Apple Silicon（arm64）**，提供 DMG、ZIP、`SHA256SUMS.txt` 和 `BUILD-INFO.json`。Intel Mac 不适用这个二进制包，可按上文在 Intel Mac 上自行构建。
+
+推荐下载 DMG，打开后将「TimeStack 中文版.app」拖到「Applications」；也可以下载 ZIP 后解压并把应用拖到「应用程序」。两种格式都只包含应用、安装说明和许可证，不包含个人设置。需要核验下载文件时，将校验文件和三个附件放在同一目录，执行 `shasum -a 256 -c SHA256SUMS.txt`。
+
 先退出已运行的 TimeStack，将旧应用备份，再把构建产物复制到「应用程序」。本分支使用独立的 `io.github.TianchunGu.TimeStack` 应用标识，不读取或覆盖上游应用的设置，首次启动需要按偏好重新设置。
 
 若只需正向计时，在菜单栏面板取消「显示倒计时」，保留「显示正向计时」，然后点击正向计时区域的「开始」。隐藏倒计时只控制显示；「全部开始」仍会同时启动两个计时器。
 
-本机构建保留 App Sandbox 和用户主动选择音频文件的只读权限，采用本机 ad-hoc 签名，不包含上游作者的 Developer ID，也未经 Apple 公证。它适合自行构建和自用；对外分发前应使用维护者自己的 Developer ID 签名并公证。不要以关闭 Gatekeeper 或删除系统隔离标记作为安装步骤。
+本机构建保留 App Sandbox 和用户主动选择音频文件的只读权限，采用本机 ad-hoc 签名，不包含上游作者的 Developer ID，也未经 Apple 公证。当前 Release 提供这一构建形式，下载后可能被 macOS 阻止首次打开；请核对来源和校验文件，按系统提示处理。面向更广泛用户的分发应使用维护者自己的 Developer ID 签名并公证。不要以关闭 Gatekeeper 或删除系统隔离标记作为安装步骤。
+
+## 制作发布包
+
+打包脚本需要 Python 3.11 或更新版本。在工作区干净且必要改动已提交的情况下执行：
+
+```bash
+python3 scripts/package-release.py \
+  --sdk /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+```
+
+脚本从当前提交重新构建应用，生成 DMG / ZIP，检查签名、ZIP 解压结果、DMG 只读挂载结果和全部应用文件的 SHA-256，再输出校验文件与构建清单。产物在 `build/releases/v<版本>/`，不会自动发布。为保护已发布文件，已有同版本输出目录时会停止；重新制作请先保全或移动旧目录。
 
 ## 验证
 

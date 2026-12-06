@@ -5,12 +5,13 @@
 > See [简体中文说明](README.zh-CN.md) for local builds and installation.
 > The fork uses `io.github.TianchunGu.TimeStack`, a separate settings domain,
 > and local ad-hoc signing. It is not the upstream Apple-notarized release.
+> [Download the fork's Apple Silicon build](https://github.com/TianchunGu/TimeStack/releases/latest).
 
 Free, always-on-top transparent overlay timers for macOS. A stacked **countdown** and **stopwatch** that float above whatever app you're focused on — speedruns, focus sessions, time-boxed builds.
 
 ## Status
 
-**v1.0 — full first release**, submitted to the Mac App Store 2026-05-27 and published as a notarized binary on GitHub Releases the same day. All features listed below ship in v1.0; future versions accumulate from here.
+**Upstream v1.0 — full first release**, submitted to the Mac App Store 2026-05-27 and published by the original author as a notarized binary on GitHub Releases the same day. This fork's v1.0.1 adds Chinese localization; its current downloadable builds use ad-hoc signing and are not notarized.
 
 ## Features
 
