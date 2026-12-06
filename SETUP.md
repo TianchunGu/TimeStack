@@ -1,5 +1,10 @@
 # TimeStack Setup
 
+For this Simplified Chinese fork, see [README.zh-CN.md](README.zh-CN.md).
+The fork uses its own bundle identifier and has no preset developer team.
+The original author's signing and distribution instructions below describe
+upstream; local fork builds use ad-hoc signing unless you supply your own identity.
+
 This repo ships with both a canonical `project.yml` spec (XcodeGen) and a generated `TimeStack.xcodeproj`. Either works.
 
 ## Fast path — just open and run

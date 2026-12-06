@@ -1,5 +1,11 @@
 # TimeStack
 
+> **Simplified Chinese fork:** this repository adds standard `en` / `zh-Hans`
+> localization to [planBe/TimeStack](https://github.com/planBe/TimeStack).
+> See [简体中文说明](README.zh-CN.md) for local builds and installation.
+> The fork uses `io.github.TianchunGu.TimeStack`, a separate settings domain,
+> and local ad-hoc signing. It is not the upstream Apple-notarized release.
+
 Free, always-on-top transparent overlay timers for macOS. A stacked **countdown** and **stopwatch** that float above whatever app you're focused on — speedruns, focus sessions, time-boxed builds.
 
 ## Status

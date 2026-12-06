@@ -341,8 +341,8 @@ private struct LockCornerView: View {
         }
         .buttonStyle(.plain)
         .help(controller.isLocked
-              ? "Locked — tap to unlock (clicks pass through to apps below the overlay)"
-              : "Tap to lock — overlay becomes click-through")
+              ? L10n.text("Locked — tap to unlock (clicks pass through to apps below the overlay)")
+              : L10n.text("Tap to lock — overlay becomes click-through"))
     }
 }
 

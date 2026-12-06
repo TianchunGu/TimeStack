@@ -1,9 +1,10 @@
 name: TimeStack
 
 options:
-  bundleIdPrefix: com.planbecreative
+  bundleIdPrefix: io.github.TianchunGu
   deploymentTarget:
     macOS: "13.0"
+  developmentLanguage: en
   createIntermediateGroups: true
   generateEmptyDirectories: true
   defaultConfig: Release
@@ -13,7 +14,6 @@ options:
 
 settings:
   base:
-    DEVELOPMENT_TEAM: X22WKZG6P4
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "13.0"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -35,10 +35,10 @@ targets:
           - "*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.planbecreative.TimeStack
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.TianchunGu.TimeStack
         PRODUCT_NAME: "$(TARGET_NAME)"
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "10"
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: "11"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: TimeStack/TimeStack.entitlements
         DEAD_CODE_STRIPPING: YES
@@ -78,7 +78,7 @@ targets:
       - path: TimeStack/TimerEngine.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.planbecreative.TimeStackTests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.TianchunGu.TimeStackTests
         # Swift Testing / XCTest dylibs are built for 14.0; tests only, the app stays 13.0.
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         GENERATE_INFOPLIST_FILE: YES

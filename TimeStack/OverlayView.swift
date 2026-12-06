@@ -50,7 +50,7 @@ struct OverlayView: View {
             VStack(spacing: 10) {
                 if engine.countdownVisible {
                     TimerPanel(
-                        label: "Countdown",
+                        label: L10n.text("Countdown"),
                         time: engine.countdownRemaining,
                         isRunning: engine.countdownRunning,
                         tint: engine.countdownColor,
@@ -67,7 +67,7 @@ struct OverlayView: View {
                 }
                 if engine.stopwatchVisible {
                     TimerPanel(
-                        label: "Stopwatch",
+                        label: L10n.text("Stopwatch"),
                         time: engine.stopwatchElapsed,
                         isRunning: engine.stopwatchRunning,
                         tint: engine.stopwatchColor,
@@ -130,7 +130,7 @@ struct OverlayView: View {
             Image(systemName: "stopwatch")
                 .font(.body)
                 .foregroundStyle(.secondary)
-            Text("Both timers hidden")
+            Text(L10n.text("Both timers hidden"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -167,7 +167,7 @@ private struct EditableCountdownView: View {
             if let delay = engine.delayRemaining, isCountdownPending {
                 DelayDisplayView(value: delay, tint: engine.countdownColor)
             } else if isEditing {
-                TextField("MM:SS", text: $editText)
+                TextField(L10n.text("MM:SS"), text: $editText)
                     .textFieldStyle(.plain)
                     .focused($fieldFocused)
                     .font(.system(size: fontSize, weight: .medium, design: .monospaced))

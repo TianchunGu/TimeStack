@@ -23,7 +23,7 @@ struct MenuBarView: View {
             soundSection
             Divider()
 
-            Button("Reset to Defaults…") {
+            Button(L10n.text("Reset to Defaults…")) {
                 confirmResetToDefaults()
             }
             .padding(.horizontal, 12)
@@ -33,7 +33,7 @@ struct MenuBarView: View {
 
             Divider()
 
-            Button("Quit TimeStack") {
+            Button(L10n.text("Quit TimeStack")) {
                 NSApplication.shared.terminate(nil)
             }
             .keyboardShortcut("q")
@@ -46,11 +46,11 @@ struct MenuBarView: View {
     private func confirmResetToDefaults() {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Reset TimeStack to defaults?"
-        alert.informativeText = "Your custom colors, window position and size, transparency, sound choice, delay-start, and other preferences will be restored to factory defaults. This action cannot be undone."
+        alert.messageText = L10n.text("Reset TimeStack to defaults?")
+        alert.informativeText = L10n.text("Your custom colors, window position and size, transparency, sound choice, delay-start, and other preferences will be restored to factory defaults. This action cannot be undone.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "Reset")
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: L10n.text("Reset"))
+        alert.addButton(withTitle: L10n.text("Cancel"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         // Resize window FIRST to both-visible aspect (reset restores both),
         // then mutate engine + overlay state. Same race-free ordering as the
@@ -98,12 +98,12 @@ struct MenuBarView: View {
                         engine.startCountdown()
                     }
                 }
-                Button("Reset") { engine.resetCountdown() }
+                Button(L10n.text("Reset")) { engine.resetCountdown() }
             }
             .padding(.horizontal, 12)
 
             HStack {
-                Text("Target")
+                Text(L10n.text("Target"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Stepper(
@@ -116,7 +116,7 @@ struct MenuBarView: View {
                     ),
                     in: 1...180
                 ) {
-                    Text("\(Int(engine.countdownTarget / 60)) min")
+                    Text(L10n.format("%ld min", Int(engine.countdownTarget / 60)))
                         .frame(width: 64, alignment: .trailing)
                         .monospacedDigit()
                 }
@@ -144,7 +144,7 @@ struct MenuBarView: View {
                         engine.startStopwatch()
                     }
                 }
-                Button("Reset") { engine.resetStopwatch() }
+                Button(L10n.text("Reset")) { engine.resetStopwatch() }
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
@@ -156,7 +156,7 @@ struct MenuBarView: View {
     private var bothSection: some View {
         HStack {
             Button(mainBothLabel) { mainBothAction() }
-            Button("Reset Both") { engine.resetBoth() }
+            Button(L10n.text("Reset Both")) { engine.resetBoth() }
         }
         .font(.caption)
         .padding(.horizontal, 12)
@@ -170,16 +170,16 @@ struct MenuBarView: View {
     private var displaySection: some View {
         VStack(alignment: .leading, spacing: 4) {
             sectionHeader("Display")
-            Toggle("Show countdown", isOn: countdownVisibleBinding)
+            Toggle(L10n.text("Show countdown"), isOn: countdownVisibleBinding)
                 .padding(.horizontal, 12)
-            Toggle("Show stopwatch", isOn: stopwatchVisibleBinding)
+            Toggle(L10n.text("Show stopwatch"), isOn: stopwatchVisibleBinding)
                 .padding(.horizontal, 12)
-            Toggle("Lock (click-through)", isOn: $overlay.isLocked)
+            Toggle(L10n.text("Lock (click-through)"), isOn: $overlay.isLocked)
                 .padding(.horizontal, 12)
                 .padding(.bottom, 4)
 
             HStack {
-                Text("Opacity")
+                Text(L10n.text("Opacity"))
                     .foregroundStyle(.secondary)
                 Slider(value: $overlay.alpha, in: 0.2...1.0)
                 Text("\(Int(overlay.alpha * 100))%")
@@ -192,13 +192,13 @@ struct MenuBarView: View {
             .font(.caption)
 
             HStack {
-                Text("Precision")
+                Text(L10n.text("Precision"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Picker("", selection: $engine.precision) {
-                    Text("Seconds").tag(0)
-                    Text("Tenths").tag(1)
-                    Text("Hundredths").tag(2)
+                    Text(L10n.text("Seconds")).tag(0)
+                    Text(L10n.text("Tenths")).tag(1)
+                    Text(L10n.text("Hundredths")).tag(2)
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -209,14 +209,14 @@ struct MenuBarView: View {
             .font(.caption)
 
             HStack {
-                Text("Start delay")
+                Text(L10n.text("Start delay"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Stepper(
                     value: $engine.delaySeconds,
                     in: 0...10
                 ) {
-                    Text(engine.delaySeconds == 0 ? "Off" : "\(engine.delaySeconds) sec")
+                    Text(engine.delaySeconds == 0 ? L10n.text("Off") : L10n.format("%ld sec", engine.delaySeconds))
                         .frame(width: 64, alignment: .trailing)
                         .monospacedDigit()
                 }
@@ -242,10 +242,11 @@ struct MenuBarView: View {
 
     private func colorRow(label: String, color: Binding<Color>) -> some View {
         HStack {
-            Text(label)
+            Text(L10n.text(label))
                 .foregroundStyle(.secondary)
             Spacer()
             ColorSwatchButton(color: color)
+                .accessibilityLabel(L10n.text(label))
         }
         .padding(.horizontal, 12)
         .font(.caption)
@@ -256,21 +257,21 @@ struct MenuBarView: View {
     private var soundSection: some View {
         VStack(alignment: .leading, spacing: 4) {
             sectionHeader("Sound")
-            Toggle("Play sound at countdown 0", isOn: $engine.soundEnabled)
+            Toggle(L10n.text("Play sound at countdown 0"), isOn: $engine.soundEnabled)
                 .padding(.horizontal, 12)
                 .font(.caption)
 
             HStack {
                 Picker("", selection: $engine.countdownEndSound) {
-                    Text("None").tag("None")
-                    Text("Alarm").tag(TimerEngine.bundledAlarmTag)
-                    Text("Siren").tag(TimerEngine.bundledSirenTag)
+                    Text(L10n.text("None")).tag("None")
+                    Text(L10n.text("Alarm")).tag(TimerEngine.bundledAlarmTag)
+                    Text(L10n.text("Siren")).tag(TimerEngine.bundledSirenTag)
                     Divider()
                     ForEach(TimerEngine.availableSystemSounds, id: \.self) { name in
-                        Text(name).tag(name)
+                        Text(L10n.text(name)).tag(name)
                     }
                     Divider()
-                    Text("Custom…").tag(TimerEngine.customSoundTag)
+                    Text(L10n.text("Custom…")).tag(TimerEngine.customSoundTag)
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -286,7 +287,7 @@ struct MenuBarView: View {
                     }
                 }
 
-                Button("Test") {
+                Button(L10n.text("Test")) {
                     engine.previewCurrentSound()
                 }
                 .disabled(testButtonDisabled)
@@ -295,13 +296,13 @@ struct MenuBarView: View {
             .font(.caption)
 
             HStack {
-                Text("Play")
+                Text(L10n.text("Play"))
                     .foregroundStyle(.secondary)
                 Picker("", selection: $engine.soundPlayCount) {
-                    Text("Once").tag(1)
-                    Text("3×").tag(3)
-                    Text("5×").tag(5)
-                    Text("10×").tag(10)
+                    Text(L10n.text("Once")).tag(1)
+                    Text(L10n.text("3×")).tag(3)
+                    Text(L10n.text("5×")).tag(5)
+                    Text(L10n.text("10×")).tag(10)
                 }
                 .labelsHidden()
                 .pickerStyle(.menu)
@@ -313,19 +314,19 @@ struct MenuBarView: View {
 
             if engine.countdownEndSound == TimerEngine.customSoundTag {
                 HStack(spacing: 6) {
-                    Text(engine.customSoundFileName ?? "(no file selected)")
+                    Text(engine.customSoundFileName ?? L10n.text("(no file selected)"))
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .foregroundStyle(.secondary)
                     Spacer()
-                    Button("Choose…") { promptForCustomSound() }
+                    Button(L10n.text("Choose…")) { promptForCustomSound() }
                         .buttonStyle(.borderless)
                 }
                 .padding(.horizontal, 12)
                 .font(.caption)
             }
 
-            Toggle("Tick during 3-2-1 delay", isOn: $engine.delayTickEnabled)
+            Toggle(L10n.text("Tick during 3-2-1 delay"), isOn: $engine.delayTickEnabled)
                 .padding(.horizontal, 12)
                 .padding(.bottom, 8)
                 .font(.caption)
@@ -346,9 +347,9 @@ struct MenuBarView: View {
     /// — without it, the file panel can open behind other windows.
     private func promptForCustomSound() {
         let panel = NSOpenPanel()
-        panel.title = "Choose Sound"
-        panel.message = "Pick an audio file to play at countdown 0."
-        panel.prompt = "Choose"
+        panel.title = L10n.text("Choose Sound")
+        panel.message = L10n.text("Pick an audio file to play at countdown 0.")
+        panel.prompt = L10n.text("Choose")
         panel.allowedContentTypes = [UTType.audio]
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
@@ -405,17 +406,17 @@ struct MenuBarView: View {
     private var countdownActionLabel: String {
         if engine.delayRemaining != nil,
            engine.pendingAction == .countdown || engine.pendingAction == .both {
-            return "Cancel"
+            return L10n.text("Cancel")
         }
-        return engine.countdownRunning ? "Pause" : "Start"
+        return engine.countdownRunning ? L10n.text("Pause") : L10n.text("Start")
     }
 
     private var stopwatchActionLabel: String {
         if engine.delayRemaining != nil,
            engine.pendingAction == .stopwatch || engine.pendingAction == .both {
-            return "Cancel"
+            return L10n.text("Cancel")
         }
-        return engine.stopwatchRunning ? "Pause" : "Start"
+        return engine.stopwatchRunning ? L10n.text("Pause") : L10n.text("Start")
     }
 
     /// Four-state label for the single main "Both" button (mirrors the
@@ -425,10 +426,10 @@ struct MenuBarView: View {
     /// - "Resume Both" when stopped with elapsed/remaining state to resume from
     /// - "Start Both" on a fresh / just-reset state
     private var mainBothLabel: String {
-        if engine.delayRemaining != nil, engine.pendingAction == .both { return "Cancel" }
-        if engine.countdownRunning || engine.stopwatchRunning { return "Pause Both" }
-        if engine.bothHasResumableState { return "Resume Both" }
-        return "Start Both"
+        if engine.delayRemaining != nil, engine.pendingAction == .both { return L10n.text("Cancel") }
+        if engine.countdownRunning || engine.stopwatchRunning { return L10n.text("Pause Both") }
+        if engine.bothHasResumableState { return L10n.text("Resume Both") }
+        return L10n.text("Start Both")
     }
 
     private func mainBothAction() {
@@ -451,7 +452,7 @@ struct MenuBarView: View {
     // MARK: - Helpers
 
     private func sectionHeader(_ text: String) -> some View {
-        Text(text.uppercased())
+        Text(L10n.text(text).uppercased())
             .font(.system(.caption2, design: .rounded).weight(.semibold))
             .foregroundStyle(.secondary)
             .tracking(0.5)

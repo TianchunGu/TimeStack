@@ -38,7 +38,7 @@ struct TimerPanel: View {
                             .foregroundStyle(.secondary.opacity(0.7))
                     }
                     .buttonStyle(.plain)
-                    .help("Hide \(label.lowercased())")
+                    .help(L10n.format("Hide %@", label.lowercased()))
                 }
             }
             if let timeView {
